@@ -77,7 +77,9 @@ a:hover .plus,button:hover .plus{transform:rotate(90deg)}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* header */
-.top{position:fixed;top:0;left:0;right:0;z-index:120;color:#fff;mix-blend-mode:difference;transition:transform .7s var(--out)}
+.top{position:fixed;top:0;left:0;right:0;z-index:120;color:#fff;transition:transform .7s var(--out),background-color .4s,color .4s,box-shadow .4s}
+.top.solid{background:color-mix(in srgb,var(--bg) 90%,transparent);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);color:var(--ink);box-shadow:0 1px 0 var(--rule)}
+.menu-open .top{background:transparent;color:#fff;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;transform:none}
 .top.hide{transform:translateY(-100%)}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:78px}
 .brand{display:flex;align-items:center;gap:14px;text-decoration:none}
@@ -169,23 +171,38 @@ a:hover .plus,button:hover .plus{transform:rotate(90deg)}
 .vtile i::after{content:"";margin-left:5px;border-left:15px solid #fff;border-block:9px solid transparent}
 
 /* competenze */
-.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;border-top:1px solid var(--ink)}
-.skill{padding:32px 28px 8px 0}
-.skill+.skill{padding-left:28px;border-left:1px solid var(--rule)}
-.skill h3{font-size:clamp(26px,2.6vw,34px);margin:6px 0 16px}
-.skill p{color:var(--muted);margin:0 0 20px;font-size:16px}
-.skill ul{list-style:none;margin:0;padding:0}
-.skill li{padding:11px 0;border-top:1px solid var(--rule);font-size:16px;display:flex;justify-content:space-between;gap:12px}
-.skill li em{font-style:normal;color:var(--muted);font-size:14px}
+.skills{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(14px,1.6vw,24px)}
+.skill{display:flex;flex-direction:column;padding:clamp(26px,2.6vw,38px);background:var(--soft);border:1px solid var(--rule);transition:transform .6s var(--out),border-color .4s,opacity 1s var(--out)}
+.skill:hover{transform:translateY(-6px);border-color:var(--ink)}
+.sk-top{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;margin-bottom:clamp(40px,5vw,72px)}
+.ico{width:60px;height:60px;color:var(--ink);overflow:visible}
+.ico *{fill:none;stroke:currentColor;stroke-width:1.3;stroke-linecap:round;stroke-linejoin:round;stroke-dasharray:1;stroke-dashoffset:1;transition:stroke-dashoffset 1.8s var(--ease) .3s}
+.in .ico *{stroke-dashoffset:0}
+.sk-n{font-size:13px;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);padding-top:4px}
+.skill h3{font-size:clamp(28px,2.5vw,36px)}
+.skill p{color:var(--muted);margin:14px 0 30px;font-size:16px;max-width:36ch}
+.tags{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.skill .tags{margin-top:auto}
+.tags li{font-size:14px;line-height:1.2;padding:7px 13px;border:1px solid color-mix(in srgb,var(--ink) 18%,transparent);border-radius:999px;background:var(--bg);white-space:nowrap}
+.tags li.now{border-color:var(--acc);color:var(--acc)}
+.tags.sm li{font-size:13px;padding:4px 11px;background:transparent}
 
 /* percorso */
 .path{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(32px,5vw,72px)}
 .path h3{font-size:15px;font-weight:500;letter-spacing:0;padding-bottom:14px;border-bottom:1px solid var(--ink)}
-.tl{list-style:none;margin:0;padding:0}
-.tl li{display:grid;grid-template-columns:120px minmax(0,1fr);gap:18px;padding:22px 0;border-bottom:1px solid var(--rule)}
-.tl .when{color:var(--muted);font-size:14px;padding-top:4px}
-.tl strong{display:block;font-weight:500;font-size:18px;line-height:1.3}
-.tl span{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.tl{list-style:none;margin:0;padding:10px 0 0}
+.tl>li{position:relative;padding:20px 0 24px 38px}
+.tl>li::before{content:"";position:absolute;left:5px;top:0;bottom:0;width:1px;background:var(--rule)}
+.tl>li:first-child::before{top:31px}
+.tl>li:last-child::before{bottom:auto;height:31px}
+.tl>li::after{content:"";position:absolute;left:0;top:26px;width:11px;height:11px;border-radius:50%;background:var(--bg);border:1px solid var(--ink);transition:background-color .3s}
+.tl>li:hover::after{background:var(--ink)}
+.tl>li.now::after{background:var(--acc);border-color:var(--acc);box-shadow:0 0 0 5px color-mix(in srgb,var(--acc) 22%,transparent)}
+.tl .when{display:block;font-size:14px;color:var(--muted);margin-bottom:6px;font-variant-numeric:tabular-nums}
+.tl>li.now .when{color:var(--acc)}
+.tl strong{display:block;font-weight:400;font-size:clamp(21px,1.9vw,26px);line-height:1.2;letter-spacing:-.01em}
+.tl .where{display:block;color:var(--muted);font-size:15px;margin-top:4px}
+.tl .tags{margin-top:14px}
 .award{margin-top:clamp(56px,7vw,96px);display:grid;grid-template-columns:minmax(0,1fr) minmax(0,3fr);gap:24px;align-items:start}
 .award blockquote{margin:0;font-size:clamp(24px,2.8vw,38px);font-weight:300;line-height:1.25;letter-spacing:-.01em}
 .award p{color:var(--muted);max-width:60ch}
@@ -271,8 +288,7 @@ dialog.lb::backdrop{background:rgba(20,21,21,.94)}
   .work button{grid-template-columns:44px minmax(0,1fr) 90px 30px}
   .work .c{display:none}
   .skills{grid-template-columns:1fr}
-  .skill,.skill+.skill{padding:28px 0 8px;border-left:0}
-  .skill+.skill{border-top:1px solid var(--rule)}
+  .sk-top{margin-bottom:28px}
   .cgrid{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:820px){
@@ -300,7 +316,6 @@ dialog.lb::backdrop{background:rgba(20,21,21,.94)}
 @media (max-width:560px){
   .brand span{display:none}
   .g2,.g3,.gwf{grid-template-columns:1fr}
-  .tl li{grid-template-columns:1fr;gap:4px}
   .cgrid{grid-template-columns:1fr}
   .meta div{grid-template-columns:96px minmax(0,1fr)}
   .exp li{grid-template-columns:1fr;gap:2px}
@@ -405,24 +420,33 @@ dialog.lb::backdrop{background:rgba(20,21,21,.94)}
         <h2 id="h-skills" data-split>Dalla carta al browser, con gli stessi occhi.</h2>
       </div>
       <div class="skills">
-        <div class="skill" data-reveal>
-          <p class="lbl">Grafica</p>
+        <article class="skill" data-reveal>
+          <div class="sk-top">
+            <svg class="ico" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M30 6 L44 28 L30 54 L16 28 Z"/><path pathLength="1" d="M30 6 V25"/><circle pathLength="1" cx="30" cy="29" r="4"/><path pathLength="1" d="M4 12 H22 M38 12 H56"/></svg>
+            <span class="sk-n">Grafica</span>
+          </div>
           <h3>Brand e stampa</h3>
-          <p>Identità visive, manuali d'uso del marchio, biglietti, packaging e materiali stampati.</p>
-          <ul><li>Adobe Illustrator</li><li>Adobe Photoshop</li><li>Adobe InDesign</li><li>Adobe Dimension <em>mockup 3D</em></li><li>Stampa UV, plotter, prespaziati</li></ul>
-        </div>
-        <div class="skill" data-reveal style="--d:120ms">
-          <p class="lbl">Design</p>
+          <p>Identità visive, manuali del marchio, biglietti, packaging e materiali stampati.</p>
+          <ul class="tags"><li>Illustrator</li><li>Photoshop</li><li>InDesign</li><li>Dimension</li><li>Packaging</li><li>Stampa UV</li><li>Plotter da taglio</li></ul>
+        </article>
+        <article class="skill" data-reveal style="--d:120ms">
+          <div class="sk-top">
+            <svg class="ico" viewBox="0 0 60 60" aria-hidden="true"><rect pathLength="1" x="5" y="9" width="50" height="38" rx="3"/><path pathLength="1" d="M5 17 H55"/><rect pathLength="1" x="11" y="23" width="16" height="18"/><path pathLength="1" d="M33 24 H49 M33 31 H46 M33 38 H41"/><path pathLength="1" d="M22 54 H38"/></svg>
+            <span class="sk-n">Design</span>
+          </div>
           <h3>UI, UX e accessibilità</h3>
-          <p>Wireframe, mock-up e prototipi pensati per essere chiari e accessibili, da desktop a mobile.</p>
-          <ul><li>Figma</li><li>Wireframe e prototipi</li><li>Accessibilità digitale</li><li>After Effects, Premiere Pro <em>video</em></li><li>Social media</li></ul>
-        </div>
-        <div class="skill" data-reveal style="--d:240ms">
-          <p class="lbl">Sviluppo</p>
+          <p>Wireframe, mock-up e prototipi chiari e accessibili, da desktop a mobile.</p>
+          <ul class="tags"><li>Figma</li><li>Wireframe</li><li>Prototipi</li><li>Accessibilità</li><li>After Effects</li><li>Premiere Pro</li><li>Social media</li></ul>
+        </article>
+        <article class="skill" data-reveal style="--d:240ms">
+          <div class="sk-top">
+            <svg class="ico" viewBox="0 0 60 60" aria-hidden="true"><path pathLength="1" d="M19 16 L6 30 L19 44"/><path pathLength="1" d="M41 16 L54 30 L41 44"/><path pathLength="1" d="M34 9 L26 51"/></svg>
+            <span class="sk-n">Sviluppo</span>
+          </div>
           <h3>Web e basi dati</h3>
           <p>Front-end responsive, con le basi del back-end imparate all'ITS.</p>
-          <ul><li>HTML, CSS, JavaScript</li><li>Bootstrap</li><li>C# e .NET</li><li>SQL Server, PostgreSQL</li><li>PHP <em>in corso</em></li></ul>
-        </div>
+          <ul class="tags"><li>HTML</li><li>CSS</li><li>JavaScript</li><li>Bootstrap</li><li>C# / .NET</li><li>SQL Server</li><li>PostgreSQL</li><li class="now">PHP · in corso</li></ul>
+        </article>
       </div>
     </div>
   </section>
@@ -436,20 +460,20 @@ dialog.lb::backdrop{background:rgba(20,21,21,.94)}
       <div class="path">
         <div data-reveal>
           <h3>Formazione</h3>
-          <ul class="tl">
-            <li><span class="when">In corso</span><div><strong>Web Solutions Architect</strong><span>ITS Academy ICT Piemonte, Torino · EQF 5. Front-end, C#/.NET, basi di dati, reti, cloud, UX e accessibilità.</span></div></li>
-            <li><span class="when">2024 – 2025</span><div><strong>Diploma di maturità</strong><span>IIS Bodoni Paravia, Torino · voto 92/100</span></div></li>
-            <li><span class="when">2022 – 2023</span><div><strong>Tecnico grafico</strong><span>CNOS-FAP Valdocco, Torino</span></div></li>
-          </ul>
+          <ol class="tl">
+            <li class="now"><span class="when">In corso</span><strong>Web Solutions Architect</strong><span class="where">ITS Academy ICT Piemonte · Torino</span><ul class="tags sm"><li>Front-end</li><li>C# / .NET</li><li>Basi di dati</li><li>UX e accessibilità</li></ul></li>
+            <li><span class="when">2024 – 2025</span><strong>Diploma di maturità</strong><span class="where">IIS Bodoni Paravia · Torino</span><ul class="tags sm"><li>Voto 92/100</li></ul></li>
+            <li><span class="when">2022 – 2023</span><strong>Tecnico grafico</strong><span class="where">CNOS-FAP Valdocco · Torino</span></li>
+          </ol>
         </div>
         <div data-reveal style="--d:150ms">
           <h3>Esperienze</h3>
-          <ul class="tl">
-            <li><span class="when">2023 – 2024</span><div><strong>Servizio Civile Universale</strong><span>ANCI, biblioteca di Druento. Lavoro in team e contatto con il pubblico.</span></div></li>
-            <li><span class="when">2022 – 2023</span><div><strong>Operatore grafico multimediale</strong><span>Tipografia Commerciale, Venaria Reale. Stampa UV, mockup, servizi fotografici.</span></div></li>
-            <li><span class="when">2022</span><div><strong>Operatore grafico multimediale</strong><span>Fabbricanti d'Immagine, Torino. Insegne e manifesti con prespaziati, plotter da taglio e stampa UV.</span></div></li>
-            <li><span class="when">2021</span><div><strong>Operatore grafico multimediale</strong><span>Trigloo, Torino. Il mio primo stage: InDesign, Illustrator e Photoshop su progetti reali.</span></div></li>
-          </ul>
+          <ol class="tl">
+            <li><span class="when">2023 – 2024</span><strong>Servizio Civile Universale</strong><span class="where">ANCI · Biblioteca di Druento</span><ul class="tags sm"><li>Lavoro in team</li><li>Contatto con il pubblico</li></ul></li>
+            <li><span class="when">2022 – 2023</span><strong>Tipografia Commerciale</strong><span class="where">Stage grafico · Venaria Reale</span><ul class="tags sm"><li>Stampa UV</li><li>Mockup</li><li>Fotografia</li></ul></li>
+            <li><span class="when">2022</span><strong>Fabbricanti d'Immagine</strong><span class="where">Stage grafico · Torino</span><ul class="tags sm"><li>Insegne</li><li>Plotter da taglio</li><li>Stampa UV</li></ul></li>
+            <li><span class="when">2021</span><strong>Trigloo</strong><span class="where">Primo stage grafico · Torino</span><ul class="tags sm"><li>InDesign</li><li>Illustrator</li><li>Photoshop</li></ul></li>
+          </ol>
         </div>
       </div>
       <div class="award" data-reveal>
@@ -569,7 +593,8 @@ const lit=()=>lits.forEach(el=>{const r=el.getBoundingClientRect(),h=innerHeight
 /* parallasse leggera del monogramma */
 const mark=$('.hero-mark');
 const top=$('.top');let lastY=0;
-const onScroll=()=>{lit();const y=scrollY;top.classList.toggle('hide',y>160&&y>lastY&&!document.body.classList.contains('menu-open'));lastY=y;
+const hero=$('.hero');
+const onScroll=()=>{lit();const y=scrollY;const past=y>hero.offsetHeight-80;top.classList.toggle('solid',past);top.classList.toggle('hide',past&&y>lastY+2&&!document.body.classList.contains('menu-open'));lastY=y;
   if(!mark)return;if(innerWidth>820){mark.style.transform=`translateY(calc(-58% + ${y*.25}px))`;mark.style.opacity=Math.max(0,.95-y/700)}else{mark.style.transform='';mark.style.opacity=''}};
 addEventListener('scroll',onScroll,{passive:true});addEventListener('resize',onScroll);
 
