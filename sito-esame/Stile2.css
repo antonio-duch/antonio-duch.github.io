@@ -1,0 +1,542 @@
+html, body, div, span, applet, object, iframe,
+h1, h2, h3, h4, h5, h6, p, blockquote, pre,
+a, abbr, acronym, address, big, cite, code,
+del, dfn, em, img, ins, kbd, q, s, samp,
+small, strike, strong, sub, sup, tt, var,
+b, u, i, center,
+dl, dt, dd, ol, ul, li,
+fieldset, form, label, legend,
+table, caption, tbody, tfoot, thead, tr, th, td,
+article, aside, canvas, details, embed,
+figure, figcaption, footer, header, hgroup,
+menu, nav, output, ruby, section, summary,
+time, mark, audio, video {
+ margin: 0;
+ padding: 0;
+ border: 0;
+ font-size: 100%;
+ font: inherit;
+ vertical-align: baseline;
+}
+/* HTML5 display-role reset for older browsers */
+article, aside, details, figcaption, figure,
+footer, header, hgroup, menu, nav, section {
+ display: block;
+}
+body {
+ line-height: 1;
+}
+ol, ul {
+ list-style: none;
+}
+blockquote, q {
+ quotes: none;
+}
+blockquote:before, blockquote:after,
+q:before, q:after {
+ content: '';
+ content: none;
+}
+table {
+ border-collapse: collapse;
+ border-spacing: 0;
+}
+/* NOTE: ----------FINE RESET--------- */
+/**
+ * For modern browsers
+ * 1. The space content is one way to avoid an Opera bug when the
+ *    contenteditable attribute is included anywhere else in the document.
+ *    Otherwise it causes space to appear at the top and bottom of elements
+ *    that are clearfixed.
+ * 2. The use of `table` rather than `block` is only necessary if using
+ *    `:before` to contain the top-margins of child elements.
+ */
+.cf:before,
+.cf:after {
+    content: " "; /* 1 */
+    display: table; /* 2 */
+}
+
+.cf:after {
+    clear: both;
+}
+
+/**
+ * For IE 6/7 only
+ * Include this rule to trigger hasLayout and contain floats.
+ */
+.cf {
+    *zoom: 1;
+}
+/* NOTE: Fine Clearfix */
+
+img {max-width: 100%;
+    height: auto;}
+
+div {box-sizing: border-box;}
+
+
+body {
+  font-family: "Lato", sans-serif;
+}
+
+.sidenav {
+  height: 100%;
+  width: 0;
+  position: fixed;
+  z-index: 1;
+  top: 0;
+  left: 0;
+  background-color: #111;
+  overflow-x: hidden;
+  transition: 0.5s;
+  padding-top: 60px;
+  text-align:center;
+}
+
+.sidenav a {
+  padding: 8px 8px 8px 32px;
+  text-decoration: none;
+  font-size: 25px;
+  color: #818181;
+  display: block;
+  transition: 0.3s;
+
+}
+
+.sidenav a:hover{
+  color: #f1f1f1;
+}
+
+.sidenav .closebtn {
+  position: absolute;
+  top: 0;
+  right: 25px;
+  font-size: 36px;
+  margin-left: 50px;
+}
+
+@media screen and (max-height: 450px) {
+  .sidenav {padding-top: 15px;}
+  .sidenav a {font-size: 18px;}
+}
+
+.logo {
+  float: left;
+  width: 20%;
+  margin-left: 25px;
+  margin-top: 25px;
+}
+
+.primol {
+  width: 50%;
+}
+
+.logo:hover {
+  opacity: 80%;
+  transition: 0.4s;
+}
+
+span {
+  float: right;
+  margin-right: 25px;
+  margin-top: 25px;
+}
+
+span:hover {
+  color: red;
+  transition:0.8s;
+  -webkit-transform: rotate(360deg) ;
+}
+
+.menu a:hover{
+  color: red;
+}
+
+.hero{
+  background: url(Immagini/sfondo2.jpg);
+  padding: 250px 0;
+  background-size: cover;
+  background-attachment: fixed;
+  background-position: top;
+}
+
+h1 {
+  font-family: 'Oswald', sans-serif;
+  font-size: 460%;
+  color: white;
+  text-align: center;
+}
+
+.container {
+  width: 75%;
+  margin: 0 auto;
+}
+
+.cm {
+  color: #a8a8a8;
+  font-family: "Lato", sans-serif;
+  padding-top: 30px;
+  font-size: 180%;
+  padding-left: 1%;
+  text-align: center;
+}
+
+.capi {
+  font-family: 'Oswald', sans-serif;
+  font-size: 200%;
+  color: red;
+  text-align: center;
+}
+
+.col33 {
+  width: 33.3333%;
+  float: left;
+}
+
+.prima {
+  width: 80%;
+  padding-left: 10%;
+}
+
+p {
+  padding-left: 45%;
+  padding-top: 20px;
+  font-family: "Lato", sans-serif;
+  font-size: 120%;
+}
+
+.prima:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.seconda {
+width: 80%;
+padding-left: 10%;
+}
+
+.seconda:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.terza {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.terza:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.quarta {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.quarta:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.bermuda {
+  padding-left: 30%;
+  font-family: "Lato", sans-serif;
+  font-size: 120%;
+}
+
+
+.quinta {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.quinta:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.sesta {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.sesta:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.settima {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.settima:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.ottava {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.ottava:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.nona {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.nona:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.decima {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.decima:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.undicesima {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.undicesima:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.dodicesima {
+  width: 80%;
+  padding-left: 10%;
+}
+
+.dodicesima:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.cappotti {
+  padding-left: 27%;
+}
+
+.pigiama {
+    width: 80%;
+    padding-left: 110%;
+    padding-top: 30px;
+}
+
+.pigiama:hover {
+  filter: brightness(60%);
+  transition: 0.4s;
+  transform: scale(1.1);
+}
+
+.testo {
+  padding-left: 145%;
+  font-family: "Lato", sans-serif;
+  font-size: 120%;
+}
+
+
+.best {
+  font-size: 140%;
+}
+
+.mirage {
+  font-size: 140%;
+}
+
+.city {
+  font-size: 140%;
+}
+
+.monogram {
+  font-size: 140%;
+}
+
+
+footer {
+	background: black;
+	color: #fff;
+	padding: 50px 120px;
+}
+
+footer a {
+	color: white;
+}
+
+.container {
+	margin: 0 auto;
+	width: 80%;
+	padding: 50px 0 70 0;
+}
+
+.col25 {
+	float: left;
+	width: 25%;
+	padding-right: 30px;
+}
+
+h3 {
+	font-size: 20px;
+	padding-bottom: 18px;
+  text-align: center;
+  color: red;
+  font-family: 'Oswald', sans-serif;
+}
+
+li {
+	font-size: 15px;
+	line-height: 30px;
+  text-align: center;
+  text-decoration: none;
+}
+
+li:hover {
+  transition: 0.3s;
+  transform: scale(1.1);
+  color: red;
+}
+
+i {
+	width: 20%;
+}
+
+.firma {
+  text-align: center;
+  padding-left: 10%;
+}
+
+ul a{
+  text-decoration: none;
+}
+
+iframe {
+  padding-left: 33%;
+  padding-top: 40px;
+}
+
+
+
+
+@media (max-width: 768px) {
+
+  .container {
+    width: 99%;
+  }
+
+.col50, .col25, .col33, .col20 {
+    width: 100%;
+    float: none;
+    padding-bottom: 50px;
+  }
+
+.prima {
+  padding-left: 10%;
+}
+
+.seconda {
+  padding-left: 10%;
+}
+
+.terza {
+  padding-left: 10%;
+}
+
+.quarta {
+  padding-left: 10%;
+}
+
+.quinta {
+  padding-left: 10%;
+}
+
+.sesta {
+  padding-left: 10%;
+}
+
+.settima {
+  padding-left: 10%;
+}
+
+.ottava {
+  padding-left: 10%;
+}
+
+.nona {
+  padding-left: 10%;
+}
+
+.decima {
+  padding-left: 10%;
+}
+
+.undicesima {
+  padding-left: 10%;
+}
+
+.dodicesima {
+  padding-left: 10%;
+}
+
+.pigiama {
+  padding-left: 10%;
+}
+
+
+.bermuda {
+  padding-left: 30%;
+}
+
+.testo {
+  padding-left: 42%;
+}
+
+.cappotti {
+  padding-left: 25%;
+}
+
+iframe {
+  width: 50%;
+  height: 70%;
+  padding-left: 27%;
+}
+
+p {
+  padding-left: 45%;
+}
+
+.firma {
+  text-align: center;
+}
+
+.fine {
+  padding-left: 27%;
+}
+
+}
